@@ -7,24 +7,24 @@
     <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
     <meta
       name="description"
-      content="Portafolio personal de Walter. Si no existe, lo creo. Si existe, lo mejoro. Un poco sobre mí, mis motivaciones y proyectos."
+      content="Portafolio personal de Walter. Si no existe, lo creo. Si existe, lo mejoro. Proyectos, filosofía, visión y desarrollo de software."
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; script-src 'self' 'unsafe-inline';"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; script-src 'self' 'unsafe-inline';"
     />
-    <meta property="og:title" content="Walter - Portafolio" />
-    <meta property="og:description" content="Si no existe, lo creo. Si existe, lo mejoro." />
+    <meta property="og:title" content="Walter — Si no existe, lo creo" />
+    <meta property="og:description" content="Si no existe, lo creo. Si existe, lo mejoro. Filosofía, proyectos y código con rigor." />
     <meta property="og:image" content="images/perfil.webp" />
     <meta property="og:type" content="website" />
 
+    <link rel="preload" as="image" href="images/perfil.webp" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -32,20 +32,33 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <div id="scroll-indicator" class="scroll-progress-bar"></div>
+
     <header class="navbar" id="navbar">
       <div class="nav-container">
-        <a href="#" class="logo">W.</a>
+        <a href="#" class="logo">
+          <span class="logo-bracket">&lt;</span>W<span class="logo-dot">.</span><span class="logo-bracket">/&gt;</span>
+        </a>
+
         <nav class="nav-links">
-          <a href="#about-me" class="nav-link">Sobre Mí</a>
-          <a href="#motivations" class="nav-link">Motivaciones</a>
+          <a href="#about-me" class="nav-link"><span>01.</span> Sobre Mí</a>
+          <a href="#motivations" class="nav-link"><span>02.</span> Filosofía</a>
+          <a href="#contact" class="nav-link"><span>03.</span> Conectar</a>
         </nav>
-        <button id="theme-toggle" aria-label="Cambiar tema">
-          <i class="fas fa-moon"></i>
-        </button>
+
+        <div class="nav-actions">
+          <div class="status-badge" title="Disponible para retos técnicos">
+            <span class="status-dot"></span>
+            <span class="status-text">Disponible</span>
+          </div>
+          <button id="theme-toggle" aria-label="Cambiar tema">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -53,78 +66,208 @@
       <section id="hero-section">
         <div class="hero-content">
           <div class="profile-image-container reveal">
-            <img src="images/perfil.jpg" alt="Foto de Perfil de Walter" loading="eager" />
-            <div class="glow-effect"></div>
+            <div class="avatar-backdrop-glow"></div>
+            <div class="avatar-ring-wrapper">
+              <img src="images/perfil.webp" alt="Foto de Perfil de Walter" width="320" height="320" fetchpriority="high" loading="eager" />
+            </div>
+            <div class="floating-chip chip-1">
+              <i class="fas fa-code-branch"></i>
+              <span>Builder</span>
+            </div>
+            <div class="floating-chip chip-2">
+              <i class="fas fa-shield-halved"></i>
+              <span>Rigor First</span>
+            </div>
           </div>
 
           <div class="hero-text">
-            <h1 class="reveal" style="transition-delay: 0.1s">
-              Hola, soy <span class="highlight">Walter</span>
+            <div class="hero-greeting reveal">
+              <span class="badge-tag"><i class="fas fa-terminal"></i> system.init(walter)</span>
+            </div>
+            <h1 class="reveal">
+              Hola, soy <span class="highlight text-gradient">Walter</span>
             </h1>
-            <p class="tagline reveal" style="transition-delay: 0.2s">
-              Si no existe, lo creo.<br />Si existe, lo mejoro.
+            <p class="tagline reveal">
+              «Si no existe, lo creo.<br />
+              <span class="tagline-sub">Si existe, lo mejoro.»</span>
             </p>
-            <div class="social-links reveal" style="transition-delay: 0.3s">
-              <a href="https://github.com/waltsh" aria-label="GitHub"
-                ><i class="fab fa-github"></i
-              ></a>
-              <a href="https://www.instagram.com/walt.dev" aria-label="Instagram"
-                ><i class="fab fa-instagram"></i
-              ></a>
-              <a href="mailto:bayona.walter@hotmail.com" aria-label="Email"
-                ><i class="fas fa-envelope"></i
-              ></a>
+            <p class="hero-bio reveal">
+              Apasionado por el desarrollo de software y la creación de soluciones bien pensadas y diseñadas para perdurar.
+            </p>
+
+            <div class="hero-cta-group reveal">
+              <a href="#about-me" class="btn btn-primary">
+                <span>Conocer más</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+              <a href="mailto:bayona.walter@hotmail.com" class="btn btn-secondary">
+                <i class="fas fa-paper-plane"></i>
+                <span>Hablemos</span>
+              </a>
+            </div>
+
+            <div class="social-links reveal">
+              <a href="https://github.com/waltsh" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-btn">
+                <i class="fab fa-github"></i>
+                <span class="tooltip">GitHub</span>
+              </a>
+              <a href="https://www.instagram.com/walt.dev" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-btn">
+                <i class="fab fa-instagram"></i>
+                <span class="tooltip">Instagram</span>
+              </a>
+              <a href="mailto:bayona.walter@hotmail.com" aria-label="Email" class="social-btn">
+                <i class="fas fa-envelope"></i>
+                <span class="tooltip">Email</span>
+              </a>
             </div>
           </div>
         </div>
+
+        <a href="#about-me" class="scroll-down-indicator" aria-label="Bajar a la siguiente sección">
+          <div class="mouse-icon">
+            <div class="wheel"></div>
+          </div>
+          <span>Scroll</span>
+        </a>
       </section>
 
       <section id="about-me" class="content-section">
         <div class="section-container">
-          <h2 class="section-title reveal">Un poco sobre mí</h2>
-          <div class="text-card reveal" style="transition-delay: 0.1s">
-            <p>
-              Avanzo con una curiosidad constante y un interés real en entender cómo y por qué
-              funcionan las cosas. Me gusta ir a fondo, aprender con intención y construir sobre
-              bases sólidas, no sobre suposiciones. Prefiero el progreso constante al ruido rápido,
-              y valoro tanto el error como el acierto, porque ambos enseñan. Busco crecer, mejorar
-              procesos, y pensar con claridad antes de actuar.
-            </p>
-            <p>
-              No me interesa hacerlo perfecto a la primera, me interesa hacerlo bien y aprender en
-              el camino. Mantengo la calma, disfruto el análisis, y creo en avanzar paso a paso,
-              pero sin detenerme.
-            </p>
+          <div class="section-header reveal">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Sobre mí</h2>
+            <p class="section-subtitle">Profundidad técnica, mentalidad de producto y aprendizaje con intención.</p>
+          </div>
+
+          <div class="about-grid">
+            <div class="text-card terminal-card reveal">
+              <div class="terminal-header">
+                <div class="terminal-buttons">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="terminal-title">walter@system: ~/manifesto.md</span>
+              </div>
+              <div class="terminal-body">
+                <p>
+                  Avanzo con una <strong class="text-accent">curiosidad constante</strong> y un interés real en entender a fondo el funcionamiento intrínseco de las cosas. No me conformo con la capa superficial: analizo, cuestiono y construyo sobre bases arquitectónicas sólidas, nunca sobre suposiciones.
+                </p>
+                <p>
+                  Prefiero el <strong class="text-accent">progreso constante y medible</strong> al ruido pasajero. Valoro tanto el error sistemático como el acierto, reconociendo que cada iteración contiene datos valiosos para perfeccionar el resultado final.
+                </p>
+                <p>
+                  No busco la perfección apresurada en el primer intento; busco la excelencia iterada: pensar con claridad cristalina antes de ejecutar, mantener la calma bajo presión y elevar el estándar de cada proyecto.
+                </p>
+              </div>
+            </div>
+
+            <div class="stats-card reveal">
+              <div class="stat-item">
+                <div class="stat-number" data-target="100">0%</div>
+                <div class="stat-label">Compromiso con el rigor</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-target="0">0</div>
+                <div class="stat-label">Tolerancia al código frágil</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-badge-custom">
+                  <i class="fas fa-infinity"></i>
+                </div>
+                <div class="stat-label">Sed de conocimiento</div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="motivations" class="content-section">
         <div class="section-container">
-          <h2 class="section-title reveal">Lo que me impulsa</h2>
+          <div class="section-header reveal">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Lo que me impulsa</h2>
+            <p class="section-subtitle">Los principios fundamentales que guían mi forma de crear y aprender software.</p>
+          </div>
+
           <div class="grid-container">
-            <div class="text-card reveal" style="transition-delay: 0.1s">
+            <div class="text-card reveal">
+              <div class="card-chip">
+                <i class="fas fa-compass"></i>
+                <span>Visión interna</span>
+              </div>
               <p>
-                La curiosidad me acompaña como una especie de motor silencioso. No busco saberlo
-                todo, pero sí entender lo suficiente para avanzar con sentido. Me mueve esa mezcla
-                de paciencia y ambición tranquila que aparece cuando algo vale la pena trabajar.
+                La curiosidad me acompaña como un motor silencioso pero inagotable. No busco saberlo todo, pero sí entender lo suficiente para tomar decisiones conscientes y avanzar con sentido de propósito.
               </p>
-              <br />
               <p>
-                Disfruto descubrir caminos nuevos, cuestionar lo establecido y encontrar formas más
-                claras y eficientes de hacer las cosas. Aprecio el progreso real, el que no necesita
-                mostrarse de inmediato porque se nota con el tiempo.
+                Me mueve esa combinación de paciencia y ambición tranquila que surge cuando un problema complejo merece ser resuelto de verdad. Disfruto descubrir caminos alternativos, desmontar lo convencional y forjar soluciones elegantes, eficientes y mantenibles.
               </p>
             </div>
-            <div class="skills-card reveal" style="transition-delay: 0.2s">
-              <h3>Pilares</h3>
+
+            <div class="skills-card reveal">
+              <div class="card-chip">
+                <i class="fas fa-cubes-stacked"></i>
+                <span>Pilares de Acción</span>
+              </div>
               <ul class="skills-list">
-                <li><i class="fas fa-search"></i> Curiosidad</li>
-                <li><i class="fas fa-check-double"></i> Rigor</li>
-                <li><i class="fas fa-chart-line"></i> Progreso real</li>
-                <li><i class="fas fa-bullseye"></i> Intención</li>
-                <li><i class="fas fa-hammer"></i> Constancia</li>
+                <li class="pilar-item" data-tilt>
+                  <div class="pilar-icon"><i class="fas fa-search"></i></div>
+                  <div class="pilar-text">
+                    <strong>Curiosidad</strong>
+                    <span>Preguntarse siempre el porqué subyacente.</span>
+                  </div>
+                </li>
+                <li class="pilar-item" data-tilt>
+                  <div class="pilar-icon"><i class="fas fa-check-double"></i></div>
+                  <div class="pilar-text">
+                    <strong>Rigor</strong>
+                    <span>Atención milimétrica al detalle y a los bordes.</span>
+                  </div>
+                </li>
+                <li class="pilar-item" data-tilt>
+                  <div class="pilar-icon"><i class="fas fa-chart-line"></i></div>
+                  <div class="pilar-text">
+                    <strong>Progreso Real</strong>
+                    <span>Evolución continua que demuestra su valor a largo plazo.</span>
+                  </div>
+                </li>
+                <li class="pilar-item" data-tilt>
+                  <div class="pilar-icon"><i class="fas fa-bullseye"></i></div>
+                  <div class="pilar-text">
+                    <strong>Intención</strong>
+                    <span>Cada línea de código y decisión responde a un propósito.</span>
+                  </div>
+                </li>
+                <li class="pilar-item" data-tilt>
+                  <div class="pilar-icon"><i class="fas fa-hammer"></i></div>
+                  <div class="pilar-text">
+                    <strong>Constancia</strong>
+                    <span>Disciplina inquebrantable ante los desafíos técnicos.</span>
+                  </div>
+                </li>
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="content-section contact-section">
+        <div class="section-container">
+          <div class="contact-card reveal">
+            <span class="badge-tag"><i class="fas fa-envelope-open-text"></i> Conectemos</span>
+            <h2 class="contact-title">¿Construimos algo extraordinario?</h2>
+            <p class="contact-desc">
+              Siempre abierto a intercambiar ideas, colaborar en proyectos interesantes o hablar de desarrollo y buenas prácticas.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:bayona.walter@hotmail.com" class="btn btn-primary btn-lg">
+                <i class="fas fa-paper-plane"></i>
+                <span>Enviar un mensaje</span>
+              </a>
+              <a href="https://github.com/waltsh" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+                <i class="fab fa-github"></i>
+                <span>Explorar GitHub</span>
+              </a>
             </div>
           </div>
         </div>
@@ -133,10 +276,18 @@
 
     <footer class="footer">
       <div class="footer-content">
-        <p>&copy; <span id="year"></span> Walter. Construido con rigor e intención.</p>
+        <div class="footer-logo">
+          <span class="logo-bracket">&lt;</span>W<span class="logo-dot">.</span><span class="logo-bracket">/&gt;</span>
+        </div>
+        <p class="footer-text">&copy; <span id="year"></span> Walter. Construido con rigor, pasión e intención.</p>
+        <div class="footer-socials">
+          <a href="https://github.com/waltsh" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.instagram.com/walt.dev" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="mailto:bayona.walter@hotmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
   </body>
 </html>
