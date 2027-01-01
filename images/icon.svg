@@ -1,22 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <style>
-        @media (prefers-color-scheme: dark) {
-            .text {
-                fill: white;
-            }
-        }
-
-        @media (prefers-color-scheme: light) {
-            .text {
-                fill: black;
-            }
-        }
-    </style>
-    
-    <text x="45%" y="55%" dominant-baseline="central" text-anchor="middle"
-          font-family="Montserrat, sans-serif" font-weight="700" font-size="80" 
-          transform="rotate(-10, 50, 50)"
-          class="text">
-        W
-    </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" fill="#121210" stroke="#eae5dc" stroke-width="4" />
+  <path
+    d="M12 20h6.8l4.9 18L29.1 20h4.6l5.4 18L44 20h6.4L42.8 45h-5.9l-5.5-16.6L25.9 45H20L12 20Z"
+    fill="#eae5dc"
+  />
+  <rect x="47" y="38.5" width="6.5" height="6.5" fill="#e3523a" />
 </svg>

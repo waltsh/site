@@ -3,42 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Walter — Desarrollo Web & Backend</title>
+    <title>Walter — Desarrollo Web &amp; Backend</title>
     <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://waltsh.com/" />
     <meta
       name="description"
-      content="Sitio personal de Walter. Desarrollo web, APIs, bases de datos y backend con código claro y práctico."
+      content="Sitio personal de Walter. Desarrollo web, APIs, bases de datos y backend con código claro, rápido y práctico."
     />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#121210" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self';"
+      content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self';"
     />
-    <meta property="og:title" content="Walter — Desarrollo Web & Backend" />
+
+    <meta property="og:title" content="Walter — Desarrollo Web &amp; Backend" />
     <meta
       property="og:description"
       content="Desarrollo web, APIs, bases de datos y software a medida con enfoque práctico."
     />
-    <meta property="og:image" content="images/perfil.webp" />
+    <meta property="og:url" content="https://waltsh.com/" />
+    <meta property="og:site_name" content="Walter" />
+    <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0d0e11" />
+    <meta property="og:image" content="https://waltsh.com/images/perfil.webp" />
+    <meta property="og:image:width" content="515" />
+    <meta property="og:image:height" content="515" />
+    <meta property="og:image:alt" content="Retrato de Walter" />
 
-    <link rel="preload" as="image" href="images/perfil.webp" type="image/webp" fetchpriority="high" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Walter — Desarrollo Web &amp; Backend" />
+    <meta
+      name="twitter:description"
+      content="Desarrollo web, APIs, bases de datos y software a medida con enfoque práctico."
+    />
+    <meta name="twitter:image" content="https://waltsh.com/images/perfil.webp" />
+    <meta name="twitter:image:alt" content="Retrato de Walter" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="images/perfil.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <a href="#main-content" class="skip-link">Saltar al contenido</a>
+    <p id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 
+    <div id="header-sentinel" class="header-sentinel" aria-hidden="true"></div>
     <header class="site-header" id="header">
       <div class="wrap header-inner">
         <a href="#inicio" class="brand" aria-label="Walter - Inicio">
-          <span class="brand-mark">W<span class="accent">.</span></span>
-          <span class="brand-name">Walter</span>
+          <span class="brand-name">WALTER</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-domain">WALTSH.COM</span>
         </a>
 
         <button
@@ -49,54 +77,35 @@
           aria-expanded="false"
           aria-controls="primary-nav"
         >
+          <span class="menu-toggle-label">ÍNDICE</span>
           <svg
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
-            stroke-linecap="round"
             aria-hidden="true"
           >
-            <path d="M4 7h16M4 12h16M4 17h16" />
+            <path d="M3 8h18M3 16h18" />
           </svg>
         </button>
 
         <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
           <div class="nav-drawer-head">
-            <span class="nav-drawer-title">Navegación</span>
+            <span class="nav-drawer-title">ÍNDICE</span>
             <button type="button" class="nav-close" id="nav-close" aria-label="Cerrar menú">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
+              CERRAR ×
             </button>
           </div>
 
           <ul class="nav-list">
-            <li>
-              <a href="#capacidades" class="nav-link"><span class="nav-num">01</span> Qué construyo</a>
-            </li>
-            <li>
-              <a href="#criterio" class="nav-link"><span class="nav-num">02</span> Criterio</a>
-            </li>
-            <li>
-              <a href="#contacto" class="nav-link"><span class="nav-num">03</span> Contacto</a>
-            </li>
+            <li><a href="#capacidades" class="nav-link">Capacidades</a></li>
+            <li><a href="#criterio" class="nav-link">Criterio</a></li>
+            <li><a href="#contacto" class="nav-link">Contacto</a></li>
           </ul>
 
-          <a href="mailto:bayona.walter@hotmail.com" class="btn btn-sm btn-outline nav-cta">
-            Escríbeme
-          </a>
+          <a href="mailto:contact@waltsh.com" class="nav-cta">Escríbeme</a>
         </nav>
       </div>
     </header>
@@ -104,307 +113,245 @@
 
     <main id="main-content">
       <section id="inicio" class="hero wrap">
+        <div class="masthead-bar">
+          <span>DESARROLLO WEB &amp; BACKEND</span>
+          <span class="masthead-status">ESTADO: ABIERTO A PROYECTOS</span>
+        </div>
+
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Desarrollo Web & Backend</p>
-            <h1 class="hero-title">
-              Construyo software claro, desde los datos hasta la interfaz.
-            </h1>
+            <h1 class="hero-title">Construyo software claro, desde los datos hasta la interfaz.</h1>
+
             <p class="hero-lead">
               Me interesa entender cómo funcionan las cosas por dentro: diseñar APIs limpias,
-              estructurar bases de datos con sentido y dar forma a interfaces web rápidas y
-              fáciles de mantener.
+              estructurar bases de datos con sentido y dar forma a interfaces web rápidas y fáciles
+              de mantener.
             </p>
 
             <div class="hero-actions">
-              <a href="mailto:bayona.walter@hotmail.com" class="btn btn-primary">
-                <span>Hablemos</span>
-                <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path
-                    fill-rule="evenodd"
-                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-              </a>
-
+              <a href="mailto:contact@waltsh.com" class="btn-stamp">Hablemos →</a>
               <a
                 href="https://github.com/waltsh"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-outline"
+                class="link-ruled"
               >
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    fill-rule="evenodd"
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
-                <span>GitHub</span>
+                GitHub ↗
               </a>
-
               <button
                 type="button"
-                class="btn btn-ghost copy-btn"
-                id="copy-email-btn"
-                data-email="bayona.walter@hotmail.com"
+                class="btn-copy-inline"
+                data-copy-email="contact@waltsh.com"
+                data-default-label="Copiar email"
               >
-                <svg class="icon icon-copy" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" />
-                  <path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h8a2 2 0 00-2-2H5z" />
-                </svg>
-                <svg class="icon icon-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path
-                    fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
                 <span class="copy-text">Copiar email</span>
               </button>
             </div>
+
+            <dl class="spec-line" aria-label="Stack habitual">
+              <dt>ENFOQUE TÉCNICO</dt>
+              <dd>Node.js / TypeScript / SQL &amp; NoSQL / Docker</dd>
+            </dl>
           </div>
 
-          <aside class="hero-card">
-            <div class="profile-frame">
-              <img
-                src="images/perfil.webp"
-                alt="Retrato de Walter"
-                width="420"
-                height="420"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </div>
-            <dl class="profile-meta">
+          <aside class="hero-figure" aria-label="Ficha personal">
+            <figure class="plate">
+              <div class="plate-frame">
+                <img
+                  src="images/perfil.webp"
+                  alt="Retrato de Walter"
+                  width="515"
+                  height="515"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="plate-caption">
+                <span>FIG. 01 — RETRATO</span>
+                <span>W.</span>
+              </figcaption>
+            </figure>
+
+            <dl class="ledger">
               <div>
                 <dt>Nombre</dt>
                 <dd>Walter</dd>
               </div>
               <div>
                 <dt>Área</dt>
-                <dd>Web, APIs & Datos</dd>
+                <dd>Web, APIs &amp; Datos</dd>
               </div>
               <div>
                 <dt>Estado</dt>
-                <dd>Abierto a proyectos</dd>
+                <dd class="ledger-accent">Disponible</dd>
               </div>
             </dl>
           </aside>
         </div>
       </section>
 
-      <section class="quote-band" aria-label="Frase personal">
-        <div class="wrap">
-          <figure class="editorial-quote">
-            <blockquote>
-              «La ignorancia que despierta mi curiosidad vale más que el conocimiento absoluto que
-              me arrebata la posibilidad de sorprenderme.»
-            </blockquote>
-          </figure>
+      <section class="quote-plate" aria-label="Frase personal">
+        <div class="wrap quote-plate-inner">
+          <p class="plate-kicker">NOTA AL MARGEN</p>
+          <blockquote>
+            «La ignorancia que despierta mi curiosidad vale más que el conocimiento absoluto que me
+            arrebata la posibilidad de sorprenderme.»
+          </blockquote>
         </div>
       </section>
 
       <section id="capacidades" class="section wrap">
         <header class="section-head">
-          <div>
-            <p class="eyebrow">01 / Qué construyo</p>
-            <h2>Áreas en las que trabajo</h2>
-          </div>
+          <h2>Qué construyo</h2>
           <p class="section-note">
             Herramientas concretas para llevar una idea desde la estructura de datos hasta el
             navegador.
           </p>
         </header>
 
-        <div class="capabilities-grid">
-          <article class="cap-card">
-            <span class="cap-num">01</span>
-            <h3>Backend & APIs</h3>
-            <p>
+        <div class="catalog">
+          <article class="catalog-row">
+            <span class="catalog-idx" aria-hidden="true">I</span>
+            <h3 class="catalog-title">Backend &amp; APIs</h3>
+            <p class="catalog-desc">
               Servicios en Node.js, endpoints REST ordenados, autenticación con JWT y reglas de
               negocio claras entre cliente y servidor.
             </p>
-            <ul class="tag-list">
-              <li>Node.js</li>
-              <li>APIs REST</li>
-              <li>JWT</li>
-              <li>Validación</li>
-            </ul>
+            <p class="catalog-stack">Node.js / APIs REST / JWT / Validación</p>
           </article>
 
-          <article class="cap-card">
-            <span class="cap-num">02</span>
-            <h3>Frontend & Interfaces</h3>
-            <p>
+          <article class="catalog-row">
+            <span class="catalog-idx" aria-hidden="true">II</span>
+            <h3 class="catalog-title">Frontend &amp; Interfaces</h3>
+            <p class="catalog-desc">
               Maquetación responsiva, JavaScript y TypeScript moderno, consumo de APIs y foco en
               tiempos de carga ligeros sin librerías de relleno.
             </p>
-            <ul class="tag-list">
-              <li>HTML & CSS</li>
-              <li>JavaScript / TS</li>
-              <li>Responsivo</li>
-              <li>Rendimiento</li>
-            </ul>
+            <p class="catalog-stack">HTML &amp; CSS / JS &amp; TS / Responsivo / Rendimiento</p>
           </article>
 
-          <article class="cap-card">
-            <span class="cap-num">03</span>
-            <h3>Bases de Datos</h3>
-            <p>
-              Modelado de tablas y colecciones, relaciones consistentes y consultas optimizadas
-              para que la aplicación escale sin cuellos de botella.
+          <article class="catalog-row">
+            <span class="catalog-idx" aria-hidden="true">III</span>
+            <h3 class="catalog-title">Bases de Datos</h3>
+            <p class="catalog-desc">
+              Modelado de tablas y colecciones, relaciones consistentes y consultas optimizadas para
+              que la aplicación escale sin cuellos de botella.
             </p>
-            <ul class="tag-list">
-              <li>SQL</li>
-              <li>NoSQL</li>
-              <li>Modelado</li>
-              <li>Consultas</li>
-            </ul>
+            <p class="catalog-stack">SQL / NoSQL / Modelado / Consultas</p>
           </article>
 
-          <article class="cap-card">
-            <span class="cap-num">04</span>
-            <h3>Despliegue & Entorno</h3>
-            <p>
+          <article class="catalog-row">
+            <span class="catalog-idx" aria-hidden="true">IV</span>
+            <h3 class="catalog-title">Despliegue &amp; Entorno</h3>
+            <p class="catalog-desc">
               Control de versiones con Git, empaquetado con Docker, configuración básica de
               servidores y automatización de entregas.
             </p>
-            <ul class="tag-list">
-              <li>Git & GitHub</li>
-              <li>Docker</li>
-              <li>CI/CD</li>
-              <li>Servidores</li>
-            </ul>
+            <p class="catalog-stack">Git &amp; GitHub / Docker / CI/CD / Servidores</p>
           </article>
         </div>
       </section>
 
       <section id="criterio" class="section wrap">
-        <div class="criterio-layout">
-          <div class="criterio-intro">
-            <p class="eyebrow">02 / Criterio</p>
-            <h2>Cómo abordo cada proyecto</h2>
-            <p>
-              Prefiero entender bien el problema antes de elegir herramientas. Evito dependencias
-              innecesarias, reviso el flujo de datos de punta a punta y busco que el código siga
-              siendo legible meses después de haberlo escrito.
-            </p>
-          </div>
+        <header class="section-head">
+          <h2>Criterio</h2>
+          <p class="section-note">
+            Prefiero entender bien el problema antes de elegir herramientas. Evito dependencias
+            innecesarias y busco código que siga siendo legible meses después.
+          </p>
+        </header>
 
-          <ol class="principles-list">
-            <li>
-              <span class="principle-num">01</span>
-              <div>
-                <h3>Claridad antes que complejidad</h3>
-                <p>
-                  Funciones con una responsabilidad definida y nombres directos que cualquiera
-                  pueda leer y mantener.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="principle-num">02</span>
-              <div>
-                <h3>Datos validados en cada borde</h3>
-                <p>
-                  Comprobar entradas tanto en la interfaz como en el servidor para evitar errores
-                  silenciosos o datos rotos.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="principle-num">03</span>
-              <div>
-                <h3>Rendimiento sin excesos</h3>
-                <p>
-                  Consultas limpias, transferencia ligera y código que usa solo los recursos que
-                  realmente necesita.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="principle-num">04</span>
-              <div>
-                <h3>Curiosidad constante</h3>
-                <p>
-                  Probar, medir y cuestionar soluciones habituales para seguir aprendiendo en cada
-                  entrega.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
+        <ol class="matrix">
+          <li>
+            <span class="matrix-num">1.</span>
+            <h3>Claridad antes que complejidad</h3>
+            <p>
+              Funciones con una responsabilidad definida y nombres directos que cualquiera pueda
+              leer y mantener.
+            </p>
+          </li>
+          <li>
+            <span class="matrix-num">2.</span>
+            <h3>Datos validados en cada borde</h3>
+            <p>
+              Comprobar entradas tanto en la interfaz como en el servidor para evitar errores
+              silenciosos o datos rotos.
+            </p>
+          </li>
+          <li>
+            <span class="matrix-num">3.</span>
+            <h3>Rendimiento sin excesos</h3>
+            <p>
+              Consultas limpias, transferencia ligera y código que usa solo los recursos que
+              realmente necesita.
+            </p>
+          </li>
+          <li>
+            <span class="matrix-num">4.</span>
+            <h3>Curiosidad constante</h3>
+            <p>
+              Probar, medir y cuestionar soluciones habituales para seguir aprendiendo en cada
+              entrega.
+            </p>
+          </li>
+        </ol>
       </section>
 
-      <section id="contacto" class="section wrap">
-        <div class="contact-box">
-          <div class="contact-copy">
-            <p class="eyebrow">03 / Contacto</p>
-            <h2>¿Conversamos sobre un proyecto?</h2>
-            <p>
-              Si tienes una idea, necesitas apoyo técnico en web o backend, o simplemente quieres
-              intercambiar código, puedes escribirme por cualquiera de estos medios.
-            </p>
-            <p class="contact-note">Respuesta habitual en menos de 24 horas.</p>
+      <section id="contacto" class="section wrap section-contact">
+        <header class="section-head">
+          <h2>Contacto</h2>
+          <p class="section-note">
+            Si tienes una idea, necesitas apoyo técnico en web o backend, o quieres intercambiar
+            código, puedes escribirme por cualquiera de estos medios. Respuesta habitual en menos de
+            24 horas.
+          </p>
+        </header>
+
+        <div class="directory">
+          <div class="directory-row directory-row--email">
+            <span class="directory-label">CORREO</span>
+            <a href="mailto:contact@waltsh.com" class="directory-link"> contact@waltsh.com </a>
+            <button
+              type="button"
+              class="stamp-copy"
+              data-copy-email="contact@waltsh.com"
+              data-default-label="COPIAR"
+            >
+              <span class="copy-text">COPIAR</span>
+            </button>
           </div>
 
-          <div class="contact-links">
-            <a href="mailto:bayona.walter@hotmail.com" class="contact-row">
-              <div>
-                <span class="contact-label">Correo</span>
-                <span class="contact-value">bayona.walter@hotmail.com</span>
-              </div>
-              <span class="contact-arrow" aria-hidden="true">&rarr;</span>
-            </a>
+          <a
+            href="https://github.com/waltsh"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="directory-row"
+          >
+            <span class="directory-label">GITHUB</span>
+            <span class="directory-link">github.com/waltsh</span>
+            <span class="directory-arrow" aria-hidden="true">↗</span>
+          </a>
 
-            <a
-              href="https://github.com/waltsh"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-row"
-            >
-              <div>
-                <span class="contact-label">GitHub</span>
-                <span class="contact-value">github.com/waltsh</span>
-              </div>
-              <span class="contact-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-
-            <a
-              href="https://www.instagram.com/walt.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-row"
-            >
-              <div>
-                <span class="contact-label">Instagram</span>
-                <span class="contact-value">instagram.com/walt.dev</span>
-              </div>
-              <span class="contact-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
+          <a
+            href="https://www.instagram.com/waltsh.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="directory-row"
+          >
+            <span class="directory-label">INSTAGRAM</span>
+            <span class="directory-link">instagram.com/waltsh.dev</span>
+            <span class="directory-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <div class="footer-left">
-          <strong>Walter</strong>
-          <span>· © <span id="current-year"></span></span>
-        </div>
-        <a href="#inicio" class="back-to-top" aria-label="Volver arriba">
-          <span>Arriba</span>
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path
-              fill-rule="evenodd"
-              d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z"
-              clip-rule="evenodd"
-            />
-          </svg>
-        </a>
+        <p class="colophon">
+          <strong>Walter</strong> — © <span id="current-year"></span> — waltsh.com
+        </p>
+        <a href="#inicio" class="back-top">↑ Volver arriba</a>
       </div>
     </footer>
 
